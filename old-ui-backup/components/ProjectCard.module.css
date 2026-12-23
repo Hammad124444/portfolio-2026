@@ -1,0 +1,10 @@
+.card { display: flex; flex-direction: column; height: 100%; color: var(--color-text); text-decoration: none; overflow: hidden; transition: transform .25s; }
+.card:hover { color: var(--color-text); transform: translateY(-4px); }
+.media { overflow: hidden; border-bottom: 1px solid var(--color-line); }
+.media svg { transition: transform .4s ease-out; }
+.card:hover .media svg { transform: scale(1.04); }
+.body { padding: var(--s-24); display: flex; flex-direction: column; gap: var(--s-8); flex: 1; }
+.meta { display: flex; justify-content: space-between; gap: var(--s-8); }
+.tag { font: 500 12px/1 var(--font-mono); padding: 6px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-accent) 15%, transparent); color: var(--color-accent); }
+.grid { display: grid; gap: var(--s-24); }
+@media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr; gap: var(--s-32); } }

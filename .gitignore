@@ -1,0 +1,6 @@
+node_modules
+dist
+.env*
+
+# reference copy of another person's site, not part of this project
+hammadai-clone/

@@ -1,0 +1,20 @@
+.header { position: sticky; top: var(--s-16); z-index: 10; padding: 0 var(--side); }
+.inner {
+  max-width: var(--page-width); margin: 0 auto; height: 60px; display: flex; align-items: center; gap: var(--s-16);
+  padding: 0 var(--s-8) 0 var(--s-24); border-radius: 999px; border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.name { display: inline-flex; align-items: center; gap: var(--s-8); font: 700 18px/1 var(--font-heading); color: var(--color-text); text-decoration: none; margin-right: auto; letter-spacing: -0.02em; }
+.name:hover { color: var(--color-text); }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: var(--gradient); display: grid; place-items: center; color: #07080D; font-size: 12px; }
+.nav { display: none; gap: var(--s-8); }
+.nav a { font: 500 15px/1 var(--font-body); color: var(--color-muted); text-decoration: none; padding: 10px 16px; border-radius: 999px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-text); background: var(--color-surface); }
+.iconBtn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 999px; background: transparent; color: var(--color-text); cursor: pointer; }
+.iconBtn:hover { border-color: var(--color-accent); }
+.menuBtn { composes: iconBtn; }
+.contact { height: 44px; display: inline-flex; align-items: center; padding: 0 var(--s-16); border-radius: 999px; background: var(--gradient); color: #07080D; font: 500 15px/1 var(--font-body); text-decoration: none; }
+.contact:hover { color: #07080D; filter: brightness(1.1); }
+.mobile { max-width: var(--page-width); margin: var(--s-8) auto 0; padding: var(--s-8) var(--s-24); border-radius: var(--radius); border: 1px solid var(--color-line); background: var(--color-surface-solid); display: flex; flex-direction: column; }
+.mobile a { font: 500 16px/1.25 var(--font-body); color: var(--color-text); text-decoration: none; padding: var(--s-16) 0; }
+@media (min-width: 640px) { .nav { display: flex; } .menuBtn, .mobile { display: none; } .contact { padding: 0 var(--s-24); } }
