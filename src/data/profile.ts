@@ -10,6 +10,8 @@ export const profile = {
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hammad-shabir-330418146' },
     { label: 'GitHub', href: 'https://github.com/Hammad124444' },
+    { label: 'Upwork', href: 'https://www.upwork.com/freelancers/~018cd8226e365b016e' },
+    { label: 'Fiverr', href: 'https://www.fiverr.com/hammad_shabir' },
   ],
   bio: [
     'I am a software engineer in Lahore with more than five years of experience building web, mobile and backend applications. Since 2021 I have worked at ArhamSoft, where I build React, Next.js and Node.js products and integrate the OpenAI API, Google Gemini and Genkit for chat, content generation and structured responses.',
