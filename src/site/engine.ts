@@ -700,7 +700,9 @@ export function initStory(sec) {
 let introPlayed = false;
 export function initLoader(loader, skip) {
   const ready = () => { document.body.classList.add('ready'); dispatchEvent(new Event('intro:ready')); };
-  if (!loader || skip || introPlayed) { loader?.remove(); introPlayed = true; ready(); return () => {}; }
+  let seen = introPlayed;
+  try { seen = seen || sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  if (!loader || skip || seen) { loader?.remove(); introPlayed = true; ready(); return () => {}; }
   introPlayed = true;
   stopScroll();
   let done = false, dead = false;
