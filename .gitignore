@@ -4,3 +4,4 @@ dist
 
 # reference copy of another person's site, not part of this project
 hammadai-clone/
+.vercel
