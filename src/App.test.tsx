@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { validate } from './components/ContactForm';
-import { getMode, toggleMode } from './site/engine';
 
 const at = (path: string) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
@@ -47,10 +46,7 @@ test('form validation reports errors', () => {
   expect(screen.getByText('Please enter your name.')).toBeInTheDocument();
 });
 
-test('light / dark mode toggles and is remembered', () => {
-  localStorage.clear();
-  const before = getMode();
-  toggleMode();
-  expect(getMode()).not.toBe(before);
-  expect(localStorage.getItem('theme')).toBe(getMode());
+test('the site is dark only', () => {
+  at('/');
+  expect(document.querySelector('#cord')).toBeNull();
 });

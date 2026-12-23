@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { DOOR_PAINT, DOORS, HERO_PHOTO, SKILL_WORDS, STORY, firstName, profile } from '../site/content';
-import { initCalendar, initChrome, initClock, initCord, initDoors, initHovers, initLoader, initStory, scrollToId } from '../site/engine';
+import { initCalendar, initChrome, initClock, initDoors, initHovers, initLoader, initStory, scrollToId } from '../site/engine';
 import { Arrow, MenuIcon } from '../site/icons';
 import { useOverlays } from '../site/Overlays';
 import { SiteFooter } from '../site/SiteFooter';
@@ -32,7 +32,6 @@ export default function Home() {
       initChrome(),
       initHovers(el),
       initCalendar(q('#cal'), SKILL_WORDS),
-      initCord(q('#cord')),
       initDoors(q('#works'), DOORS.map((d) => d.info), (i: number) => {
         const d = DOORS[i];
         setTimeout(() => navigate(d.slug === 'all' ? '/work' : `/door/${d.slug}`), 60);
@@ -97,10 +96,6 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="cord" id="cord">
-        <canvas className="cord__cv" aria-hidden="true" />
-        <button className="cord__hit" id="cordHit" role="switch" aria-checked="false" aria-label="Switch to dark mode (pull the cord)" />
-      </div>
 
       <main id="main">
         <section id="home" className={`hero${HERO_PHOTO ? '' : ' hero--nophoto'}`} aria-label="Introduction">
